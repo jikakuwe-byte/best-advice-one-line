@@ -12,4 +12,11 @@ function jokeLine(): string {
   return "My dad always said: 'Never argue with a fool — strangers can't tell which one you are, and the fool has had more practice.'";
 }
 
-console.log(jokeLine());
+const line = jokeLine();
+// The brief caps the entry at one sentence of at most 200 characters:
+// fail loudly instead of silently printing an entry that breaks the rules.
+if (line.length > 200 || line.includes("\n")) {
+  throw new Error("Advice line breaks the one-sentence, 200-character brief.");
+}
+
+console.log(line);
